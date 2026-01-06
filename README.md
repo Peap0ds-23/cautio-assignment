@@ -2,16 +2,16 @@
 
 ## **1\. Problem Statement for the Candidate**
 
-You are tasked with building the core components of a log analytics engine in Python. You will be provided with a stream of NGINX-like log entries. Your program must parse these logs, store them in an efficient data structure, and provide a mechanism to query the stored logs based on specific criteria.
+You are tasked with building the core components of a log analytics engine in NodeJS. You will be provided with a stream of NGINX-like log entries. Your program must parse these logs, store them in an efficient data structure, and provide a mechanism to query the stored logs based on specific criteria.
 
 The primary focus of this task is on the **efficiency of storage** and the **time complexity of insertion and querying**.
 
 You will be given a **LogAnalytics** class with two primary methods to implement:
 
-- `add_log(self, log_entry: LogEntry) -> None`: To add a parsed log entry to your storage system.
-- `query(self, json_query: str) -> List[LogEntry]`: To execute a query against the stored logs and return the matching entries.
+- void addLog(LogEntry log): To add a parsed log entry to your storage system.
+- List\<LogEntry\> query(String jsonQuery): To execute a query against the stored logs and return the matching entries.
 
-A `LogParser` and a `LogEntry` record/class will be provided to handle the parsing of raw log strings. You do not need to write the log parsing or JSON parsing logic. Your goal is to design the data structures that power the `add_log` and `query` methods.
+A LogParser and a LogEntry record will be provided to handle the parsing of raw log strings. You do not need to write the log parsing or JSON parsing logic. Your goal is to design the data structures that power the addLog and query methods.
 
 ## **2\. Log and Query Format**
 
@@ -43,61 +43,65 @@ Queries are represented as JSON objects, similar to MongoDB queries. The system 
 
 #### **Simple Equality:**
 
-```json
-{ "logType": "ERROR" }
+```
+  {"logType": "ERROR"}
 ```
 
 #### **Timestamp Range Query:** Uses $gte (greater than or equal) and $lte (less than or equal).
 
-```json
-{
-  "timestamp": { "$gte": "2025-08-03 09:16:00", "$lte": "2025-08-03 09:17:00" }
-}
+```
+  {"timestamp": {"$gte": "2025-08-03 09:16:00", "$lte": "2025-08-03 09:17:00"}}
 ```
 
 #### **Message Content Query:** Uses $contains.
 
-```json
-{ "message": { "$contains": "database" } }
+```
+  {"message": {"$contains": "database"}}
 ```
 
 #### **Compound Query:** Uses $and to combine multiple conditions.
 
-```json
-{ "$and": [{ "logType": "WARN" }, { "message": { "$contains": "memory" } }] }
+```
+  {"$and": [{"logType": "WARN"}, {"message": {"$contains": "memory"}}]}
 ```
 
-# Python Log Analytics Engine
+# Node.js Log Analytics Engine
 
-This project is a simple log analytics engine written in Python. It can parse log entries, store them, and query them based on log type and timestamp.
+This project is a simple log analytics engine written in Node.js. It can parse log entries, store them, and query them based on log type and timestamp.
 
 ## Prerequisites
 
-- Python 3.x
-- pip
+- Node.js 18 or higher
+- npm
 
 ## How to Run
 
 1.  **Clone the repository**
 
-2.  **Install dependencies:**
+2.  **Navigate to the `nodejs` directory:**
 
     ```sh
-    pip3 install -r requirements.txt
+    cd nodejs
     ```
 
-3.  **Run the tests:**
+3.  **Install dependencies:**
+
     ```sh
-    python3 -m unittest discover tests
+    npm install
+    ```
+
+4.  **Run the tests:**
+    ```sh
+    npm test
     ```
 
 ## Project Structure
 
 - `src/`: Contains the main source code.
-  - `log_entry.py`: A class representing a single log entry.
-  - `log_parser.py`: A utility class to parse log strings.
-  - `log_analytics.py`: The main class for storing and querying logs.
+  - `LogEntry.js`: A class representing a single log entry.
+  - `LogParser.js`: A utility class to parse log strings.
+  - `LogAnalytics.js`: The main class for storing and querying logs.
 - `tests/`: Contains the unit tests.
-  - `test_log_analytics.py`: Unit tests for the `LogAnalytics` class.
-- `requirements.txt`: The Python project dependencies file.
+  - `LogAnalytics.test.js`: Jest tests for the `LogAnalytics` class.
+- `package.json`: The Node.js project configuration file.
 - `.gitignore`: Specifies files to be ignored by Git.
